@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { FLEET_VEHICLES } from '../data/content';
 
 interface FleetSectionProps {
@@ -77,14 +76,13 @@ export function FleetSection({ onEnquireVehicle }: FleetSectionProps) {
                   {vehicle.capacity}
                 </p>
 
-                <div className="mt-5">
+                <div className="mt-6">
                   <button
                     type="button"
                     onClick={() => onEnquireVehicle(`${vehicle.name} (${vehicle.model})`)}
-                    className="group/btn inline-flex items-center gap-1.5 border-b border-[#DDE8E7]/35 pb-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DDE8E7] transition-colors hover:border-[#DDE8E7] hover:text-white cursor-pointer"
+                    className="inline-flex h-11 items-center justify-center bg-[#DDE8E7] px-7 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#141C1A] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDE8E7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141C1A]"
                   >
-                    <span>Enquire</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                    Enquire Now
                   </button>
                 </div>
               </div>
