@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-charcoal: #141C1A;
+  --color-charcoal-elevated: #1A2421;
+  --color-sage: #DDE8E7;
+  --color-sage-muted: #B7C8C4;
+  --color-light: #F6F9F8;
+  --color-pale: #E4EEEC;
+  --color-emerald: #1F4D3F;
+  --color-emerald-hover: #173B30;
+  --color-ink: #16211E;
+  --color-ink-muted: #33453F;
+}
+
+@layer base {
+  html, body, #root {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    background-color: var(--color-light);
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.page-container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1600px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .page-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-container {
+    padding-left: 7rem;
+    padding-right: 7rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .page-container {
+    padding-left: 9rem;
+    padding-right: 9rem;
+  }
+}
+
+/* Custom date/time icon inversion on dark inputs */
+.dark-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.88) sepia(0.08) saturate(0.4) hue-rotate(120deg);
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.dark-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+@keyframes pickup-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.pickup-placeholder-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: pickup-marquee 18s linear infinite;
+}
+
+/* Sleek, minimal scrollbars for light modal and dark popovers */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 77, 63, 0.28) transparent;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px 0;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(31, 77, 63, 0.22);
+  border-radius: 9999px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(31, 77, 63, 0.45);
+}
+
+.modal-scroll::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+  width: 0;
+}
+
+.popover-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(221, 232, 231, 0.25) transparent;
+}
+
+.popover-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.popover-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+
+.popover-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(221, 232, 231, 0.22);
+  border-radius: 9999px;
+}
+
+.popover-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(221, 232, 231, 0.42);
+}
+
+.popover-scroll::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+  width: 0;
+}
+
+/* Smooth Apple-inspired critically-damped editorial reveal curves for Services */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 750ms;
+  transition-timing-functi
