@@ -54,13 +54,9 @@ const GUEST_OPTIONS = [
 ];
 
 const VEHICLE_CATEGORIES = [
-  'First Class (Mercedes S-Class, Audi A8, BMW 7 Series)',
-  'Business Class (Mercedes E-Class, Audi A6, BMW 5 Series)',
-  'Business XL (Mercedes V-Class, VW Multivan)',
-  'Ride (BMW 3 Series, Audi A3, VW Passat)',
-  'Ride XL (VW Multivan, Mercedes Vito, Renault Trafic)',
-  'Green (Toyota Corolla Hybrid, Tesla Model 3)',
-  'Business Green (Mercedes-Benz EQS, BMW i7)',
+  'Executive Sedan (Mercedes-Benz S-Class)',
+  'Luxury SUV (All-Wheel Drive Flagship)',
+  'Executive Van (Mercedes-Benz V-Class)',
 ];
 
 function getTodayIso(): string {
@@ -137,6 +133,7 @@ export function EnquiryModal({
       else setService('');
 
       if (lower.includes('sedan')) setVehicleCategory(VEHICLE_CATEGORIES[0]);
+      else if (lower.includes('suv')) setVehicleCategory(VEHICLE_CATEGORIES[1]);
       else if (lower.includes('van')) setVehicleCategory(VEHICLE_CATEGORIES[2]);
       else setVehicleCategory('');
 
