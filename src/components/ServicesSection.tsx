@@ -10,15 +10,9 @@ interface ServiceRowProps {
   service: ServiceItem;
   index: number;
   onEnquireService: (serviceTitle: string) => void;
-  onBecomeActive: (id: string) => void;
 }
 
-function ServiceRow({
-  service,
-  index,
-  onEnquireService,
-  onBecomeActive,
-}: ServiceRowProps) {
+function ServiceRow({ service, index, onEnquireService }: ServiceRowProps) {
   const rowRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -38,25 +32,9 @@ function ServiceRow({
       { threshold: 0.18, rootMargin: '0px 0px -60px 0px' }
     );
 
-    const activeObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            onBecomeActive(service.id);
-          }
-        }
-      },
-      { threshold: 0.48 }
-    );
-
     revealObserver.observe(el);
-    activeObserver.observe(el);
-
-    return () => {
-      revealObserver.disconnect();
-      activeObserver.disconnect();
-    };
-  }, [service.id, onBecomeActive]);
+    return () => revealObserver.disconnect();
+  }, []);
 
   const imageOnLeft = index % 2 === 1;
 
@@ -66,31 +44,23 @@ function ServiceRow({
       ref={rowRef}
       className="grid scroll-mt-32 grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16"
     >
-      {/* Text column with staggered Apple-style editorial reveal */}
+      {/* Text column with staggered editorial reveal */}
       <div
         className={`flex flex-col justify-center ${
           imageOnLeft ? 'lg:order-2' : 'lg:order-1'
         }`}
       >
         <div className="max-w-md">
-          <span
-            data-visible={visible}
-            style={{ transitionDelay: '0ms' }}
-            className="reveal-up inline-block font-serif text-[19px] font-semibold leading-none text-[#1F4D3F] font-tabular"
-          >
-            {service.numeral}
-          </span>
-
           <div
             data-visible={visible}
-            style={{ transitionDelay: '90ms' }}
-            className="reveal-rule my-3.5 h-px w-10 bg-[#1F4D3F]"
+            style={{ transitionDelay: '0ms' }}
+            className="reveal-rule mb-4 h-px w-10 bg-[#1F4D3F]"
             aria-hidden="true"
           />
 
           <h3
             data-visible={visible}
-            style={{ transitionDelay: '150ms' }}
+            style={{ transitionDelay: '90ms' }}
             className="reveal-up font-serif text-[30px] font-semibold leading-[1.18] text-[#1F4D3F] sm:text-[34px]"
           >
             {service.title}
@@ -98,7 +68,7 @@ function ServiceRow({
 
           <p
             data-visible={visible}
-            style={{ transitionDelay: '220ms' }}
+            style={{ transitionDelay: '170ms' }}
             className="reveal-up mt-3.5 font-sans text-[14px] font-medium leading-[1.7] text-[#24342F]"
           >
             {service.description}
@@ -106,7 +76,7 @@ function ServiceRow({
 
           <div
             data-visible={visible}
-            style={{ transitionDelay: '290ms' }}
+            style={{ transitionDelay: '250ms' }}
             className="reveal-up mt-7"
           >
             <button
@@ -128,7 +98,7 @@ function ServiceRow({
       <div className={imageOnLeft ? 'lg:order-1' : 'lg:order-2'}>
         <div
           data-visible={visible}
-          style={{ transitionDelay: '80ms' }}
+          style={{ transitionDelay: '60ms' }}
           className="reveal-media group relative overflow-hidden bg-[#141C1A]/8 shadow-[0_12px_36px_rgba(20,28,26,0.08)] transition-shadow duration-500 hover:shadow-[0_22px_50px_rgba(20,28,26,0.16)]"
         >
           <img
@@ -138,7 +108,7 @@ function ServiceRow({
             className="reveal-media-img aspect-[16/10] w-full object-cover outline outline-1 -outline-offset-1 outline-black/10"
           />
 
-          {/* Subtle luxury hover vignette & index label */}
+          {/* Subtle luxury hover vignette & title label */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141C1A]/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -147,9 +117,8 @@ function ServiceRow({
             aria-hidden="true"
             className="pointer-events-none absolute bottom-4 left-4 translate-y-2 opacity-0 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
           >
-            <span className="inline-flex items-center gap-2 bg-[#141C1A]/80 px-3.5 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#DDE8E7] backdrop-blur-sm">
-              <span className="font-serif text-[13px] font-semibold">{service.numeral}</span>
-              <span>{service.title}</span>
+            <span className="inline-flex items-center bg-[#141C1A]/80 px-3.5 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#DDE8E7] backdrop-blur-sm">
+              {service.title}
             </span>
           </div>
         </div>
@@ -161,7 +130,6 @@ function ServiceRow({
 export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
   const headerRef = useRef<HTMLDivElement>(null);
   const [headerVisible, setHeaderVisible] = useState(false);
-  const [activeServiceId, setActiveServiceId] = useState(SERVICES[0].id);
 
   useEffect(() => {
     const el = headerRef.current;
@@ -179,16 +147,10 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToService = (id: string) => {
-    setActiveServiceId(id);
-    const target = document.getElementById(`service-${id}`);
-    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
-
   return (
     <section id="services" className="bg-[#E4EEEC] py-24 lg:py-32">
       <div className="page-container">
-        {/* Centered section header with choreographed entrance */}
+        {/* Centered section header */}
         <div ref={headerRef} className="mx-auto max-w-2xl text-center">
           <p
             data-visible={headerVisible}
@@ -206,36 +168,6 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
             <br />
             Thoughtfully Arranged.
           </h2>
-
-          {/* Visitor-friendly quick-jump service strip */}
-          <div
-            data-visible={headerVisible}
-            style={{ transitionDelay: '200ms' }}
-            className="reveal-up mt-8 flex flex-wrap items-center justify-center gap-2"
-            role="navigation"
-            aria-label="Jump to service"
-          >
-            {SERVICES.map((service) => {
-              const isActive = activeServiceId === service.id;
-              return (
-                <button
-                  key={service.id}
-                  type="button"
-                  onClick={() => scrollToService(service.id)}
-                  className={`inline-flex items-center gap-2 border px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-250 ease-out active:scale-[0.97] cursor-pointer ${
-                    isActive
-                      ? 'border-[#1F4D3F] bg-[#1F4D3F] text-[#DDE8E7]'
-                      : 'border-[#1F4D3F]/25 bg-white/55 text-[#1F4D3F] hover:border-[#1F4D3F]/60 hover:bg-white/85'
-                  }`}
-                >
-                  <span className="font-serif text-[13px] font-semibold font-tabular">
-                    {service.numeral}
-                  </span>
-                  <span>{service.title}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Equal 2-column alternating rows with smooth scroll-reveal animations */}
@@ -246,7 +178,6 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
               service={service}
               index={index}
               onEnquireService={onEnquireService}
-              onBecomeActive={setActiveServiceId}
             />
           ))}
         </div>
